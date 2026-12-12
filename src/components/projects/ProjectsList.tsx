@@ -70,10 +70,6 @@ export const ProjectsList: React.FC = () => {
           const isFeatured = Boolean(project.featured);
 
           if (isFeatured) {
-            const domainLabel = project.deployUrl
-              ? project.deployUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
-              : '';
-
             return (
               <motion.article
                 key={project.id}
@@ -83,28 +79,8 @@ export const ProjectsList: React.FC = () => {
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 className="pt-8 border-t-2 border-text space-y-8"
               >
-                {/* Editorial Eyebrow + Heading + Plain Copy */}
+                {/* Heading + Plain Copy */}
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-text-dim">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
-                      <span className="text-text font-semibold">
-                        {language === 'pt' ? 'Projeto em Destaque' : 'Featured Project'}
-                      </span>
-                    </span>
-                    {project.deployUrl && (
-                      <a
-                        href={project.deployUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-text-dim hover:text-text transition-colors normal-case tracking-normal text-xs font-sans font-medium"
-                      >
-                        <span>{domainLabel}</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
                     <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text leading-[1.06]">
                       {project.title}
