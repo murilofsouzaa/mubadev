@@ -21,7 +21,8 @@ jobs:
           script_stop: true
           script: |
             cd ~/projects/mubadev
-            git pull origin main
+            git fetch origin main
+            git reset --hard origin/main
 
             docker network create encephalos-gateway-net >/dev/null 2>&1 || true
 

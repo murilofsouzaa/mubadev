@@ -32,8 +32,8 @@ export const PROJECTS_DATA: ProjectItemExtended[] = [
       en: 'Local-first cognitive SaaS platform: Spaced Repetition (FSRS-6), Forgetting Curve, Markdown Notes, Cognitive Graph, multimodal AI, and deep focus.',
     },
     description: {
-      pt: 'Plataforma SaaS cognitiva de alta performance para aprendizado e retenção de longo prazo. Executa FSRS-6, notas Markdown (CodeMirror 6), Grafo Cognitivo, Pomodoro e sincronização delta (LWW) offline em 0 ms no navegador (IndexedDB/PWA), sustentada por um Monólito Modular em Java 21 + Spring Boot 4.1 (33 módulos Spring Modulith), PostgreSQL 16 + pgvector, Redis, Cloudflare R2, Mercado Pago e IA multimodal (Gemini).',
-      en: 'High-performance cognitive SaaS platform engineered for accelerated learning and long-term retention. Runs FSRS-6 spaced repetition, Markdown notebooks (CodeMirror 6), Cognitive Knowledge Graph, Pomodoro, and LWW delta sync offline at 0 ms in the browser (IndexedDB/PWA), backed by a Java 21 + Spring Boot 4.1 Modular Monolith (33 Spring Modulith modules), PostgreSQL 16 + pgvector, Redis, Cloudflare R2, Mercado Pago, and multimodal Gemini AI.',
+      pt: 'Plataforma SaaS cognitiva local-first para estudo de alta densidade. Roda repetição espaçada (FSRS-6), notas em Markdown (CodeMirror 6), curva do esquecimento e foco profundo offline em 0 ms no navegador, sincronizando com um monólito modular em Java 21, Spring Modulith, PostgreSQL + pgvector, Redis, Cloudflare R2 e Gemini AI.',
+      en: 'Local-first cognitive SaaS built for high-density study and long-term retention. Runs FSRS-6 spaced repetition, Markdown notebooks (CodeMirror 6), forgetting curve, and deep focus offline at 0 ms in the browser, syncing with a Java 21 Spring Modulith backend, PostgreSQL + pgvector, Redis, Cloudflare R2, and Gemini AI.',
     },
     fullDescription: {
       pt: `Encephalos é uma plataforma SaaS projetada para acelerar o aprendizado e maximizar a retenção de longo prazo em conteúdos técnicos, científicos e acadêmicos de alta densidade.
@@ -126,12 +126,8 @@ Single-JVM Modular Monolith: Java 21 LTS, Spring Boot 4.1, and Spring Modulith 1
       'PostgreSQL + pgvector',
       'Redis',
       'React 19',
-      'TypeScript',
       'Local-First PWA',
       'Gemini AI',
-      'Cloudflare R2',
-      'Docker',
-      'Nginx',
     ],
     deployUrl: 'https://encephalos.app',
     featured: true,
