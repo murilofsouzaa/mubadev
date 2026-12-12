@@ -6,36 +6,51 @@ export const ThemeCircleScroll: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
 
-  const [isMobile, setIsMobile] = useState(() => {
+  const [viewport, setViewport] = useState(() => {
     if (typeof window !== 'undefined') {
-      return window.innerWidth < 640;
+      return { width: window.innerWidth, height: window.innerHeight };
     }
-    return false;
+    return { width: 1440, height: 900 };
   });
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 640);
+    const updateViewport = () => {
+      setViewport({ width: window.innerWidth, height: window.innerHeight });
     };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    updateViewport();
+    window.addEventListener('resize', updateViewport);
+    return () => window.removeEventListener('resize', updateViewport);
   }, []);
+
+  const isMobile = viewport.width < 640;
+
+  // Exact vector radius needed from circle origin (50% x, 22% y) to cover farthest viewport corner
+  const maxRadius = Math.hypot(viewport.width * 0.5, viewport.height * 0.78) + 32;
+  const metricsRef = useRef({ isMobile, maxRadius });
+  metricsRef.current = { isMobile, maxRadius };
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  // Desktop values: completely untouched runway across 260vh
-  const desktopScale = useTransform(scrollYProgress, [0.05, 0.65], [1, 650]);
+  // Render the expanding circle via clip-path so edges stay razor-sharp at every size
+  // (avoids GPU bitmap upscaling artifacts caused by scaling a tiny element by 650x)
+  const clipPath = useTransform(scrollYProgress, (progress) => {
+    const { isMobile: mobile, maxRadius: maxR } = metricsRef.current;
+    const start = mobile ? 0.03 : 0.05;
+    const end = mobile ? 0.42 : 0.48;
+    const tNorm = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+    const eased = Math.pow(tNorm, mobile ? 1.35 : 1.5);
+    const radius = 7 + eased * (maxR - 7);
+    return `circle(${radius.toFixed(1)}px at 50% 22%)`;
+  });
+
+  // Desktop values: text fades in once the circle fills the viewport
   const desktopOpacity = useTransform(scrollYProgress, [0.46, 0.65], [0, 1]);
-
   // Mobile values: smooth, progressive, natural momentum across 195vh
-  const mobileScale = useTransform(scrollYProgress, [0.03, 0.58], [1, 450]);
-  const mobileOpacity = useTransform(scrollYProgress, [0.28, 0.58], [0, 1]);
+  const mobileOpacity = useTransform(scrollYProgress, [0.34, 0.58], [0, 1]);
 
-  const scale = isMobile ? mobileScale : desktopScale;
   const contentOpacity = isMobile ? mobileOpacity : desktopOpacity;
 
   return (
@@ -46,11 +61,11 @@ export const ThemeCircleScroll: React.FC = () => {
     >
       {/* Sticky full-screen viewport */}
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#F5F2EB] flex items-center justify-center">
-        
-        {/* The expanding black circle positioned near the top (22%) centered horizontally */}
+
+        {/* Razor-sharp expanding black circle centered at (50%, 22%) */}
         <motion.div
-          style={{ scale }}
-          className="absolute top-[22%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#000000] pointer-events-none z-10 origin-center will-change-transform transform-gpu"
+          style={{ clipPath }}
+          className="absolute inset-0 bg-[#000000] pointer-events-none z-10"
         />
 
         {/* Somente o texto "Depois do trabalho." flutuando com pureza no centro da tela escura */}

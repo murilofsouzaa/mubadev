@@ -1,8 +1,15 @@
 import type { ProjectItem, LocalizedString } from '../types/portfolio';
 
+export interface ProjectHighlight {
+  value: LocalizedString | string;
+  label: LocalizedString | string;
+}
+
 export interface ProjectItemExtended extends ProjectItem {
   figmaUrl?: string;
   screenshots?: string[];
+  youtubeEmbedUrl?: string;
+  highlights?: ProjectHighlight[];
   architectureDetails?: {
     backend: string[];
     frontend: string[];
@@ -17,6 +24,119 @@ export interface ProjectItemExtended extends ProjectItem {
 }
 
 export const PROJECTS_DATA: ProjectItemExtended[] = [
+  {
+    id: 'encephalos',
+    title: 'Encephalos',
+    subtitle: {
+      pt: 'Plataforma SaaS cognitiva local-first: Repetição Espaçada (FSRS-6), Curva do Esquecimento, Notas Markdown, Grafo Cognitivo, IA multimodal e foco profundo.',
+      en: 'Local-first cognitive SaaS platform: Spaced Repetition (FSRS-6), Forgetting Curve, Markdown Notes, Cognitive Graph, multimodal AI, and deep focus.',
+    },
+    description: {
+      pt: 'Plataforma SaaS cognitiva de alta performance para aprendizado e retenção de longo prazo. Executa FSRS-6, notas Markdown (CodeMirror 6), Grafo Cognitivo, Pomodoro e sincronização delta (LWW) offline em 0 ms no navegador (IndexedDB/PWA), sustentada por um Monólito Modular em Java 21 + Spring Boot 4.1 (33 módulos Spring Modulith), PostgreSQL 16 + pgvector, Redis, Cloudflare R2, Mercado Pago e IA multimodal (Gemini).',
+      en: 'High-performance cognitive SaaS platform engineered for accelerated learning and long-term retention. Runs FSRS-6 spaced repetition, Markdown notebooks (CodeMirror 6), Cognitive Knowledge Graph, Pomodoro, and LWW delta sync offline at 0 ms in the browser (IndexedDB/PWA), backed by a Java 21 + Spring Boot 4.1 Modular Monolith (33 Spring Modulith modules), PostgreSQL 16 + pgvector, Redis, Cloudflare R2, Mercado Pago, and multimodal Gemini AI.',
+    },
+    fullDescription: {
+      pt: `Encephalos é uma plataforma SaaS projetada para acelerar o aprendizado e maximizar a retenção de longo prazo em conteúdos técnicos, científicos e acadêmicos de alta densidade.
+
+Experiência Local-First (0 ms): o agendador FSRS-6, editor Markdown com Live Preview (CodeMirror 6), Grafo Cognitivo, Curva do Esquecimento (Ebbinghaus), Planner e Pomodoro rodam localmente no navegador via IndexedDB (Dexie.js 4) e PWA, sincronizando deltas com resolução determinística Last-Write-Wins (LWW) e Web Locks API.
+
+Backend Single-JVM Modular Monolith: Java 21 LTS, Spring Boot 4.1 e Spring Modulith 1.3 divididos em 5 contextos DDD + shared kernel (33 módulos fechados), isolamento lógico multi-schema no PostgreSQL 16 sem foreign keys entre domínios (Flyway até V153), busca semântica e deduplicação via pgvector (halfvec 768 + HNSW), cache/locks no Redis, uploads diretos presigned no Cloudflare R2, síntese de flashcards e escaneamento multimodal de cadernos com Gemini AI via SSE, colaboração em tempo real (Yjs + STOMP) e faturamento SaaS (Free/Pro/APEX) via Mercado Pago.`,
+      en: `Encephalos is a SaaS platform engineered to accelerate learning and maximize long-term retention for high-density technical, scientific, and academic knowledge.
+
+Local-First Experience (0 ms): the FSRS-6 scheduler, Markdown Live Preview editor (CodeMirror 6), Cognitive Knowledge Graph, Ebbinghaus Forgetting Curve, Planner, and Pomodoro run client-side in the browser via IndexedDB (Dexie.js 4) and PWA Service Workers, exchanging structured deltas with deterministic Last-Write-Wins (LWW) conflict resolution and Web Locks API.
+
+Single-JVM Modular Monolith: Java 21 LTS, Spring Boot 4.1, and Spring Modulith 1.3 organized across 5 DDD contexts plus a shared kernel (33 closed modules), multi-schema logical isolation in PostgreSQL 16 with zero cross-schema foreign keys (Flyway up to V153), semantic search and deduplication via pgvector (halfvec 768 + HNSW), Redis caching and distributed locks, direct-to-R2 presigned uploads, Gemini AI flashcard/quiz synthesis and multimodal notebook scans over SSE, realtime collaborative canvases (Yjs + STOMP), and SaaS billing (Free/Pro/APEX) via Mercado Pago.`,
+    },
+    motto: {
+      pt: 'Local-First (0 ms offline) · 33 módulos Spring Modulith · 8.150+ testes automatizados · 6 idiomas (PT, EN, FR, IT, DE, ES).',
+      en: 'Local-First (0 ms offline) · 33 Spring Modulith modules · 8,150+ automated tests · 6 languages (PT, EN, FR, IT, DE, ES).',
+    },
+    concepts: {
+      pt: 'Local-First PWA (Dexie/IndexedDB + Delta Sync LWW), Spring Modulith (5 contextos DDD / 33 módulos), FSRS-6, Curva do Esquecimento, pgvector HNSW, Gemini AI multimodal, Yjs + STOMP, RBAC/JWT + 2FA, Cloudflare R2, Mercado Pago.',
+      en: 'Local-First PWA (Dexie/IndexedDB + LWW Delta Sync), Spring Modulith (5 DDD contexts / 33 modules), FSRS-6, Forgetting Curve, pgvector HNSW, multimodal Gemini AI, Yjs + STOMP, RBAC/JWT + 2FA, Cloudflare R2, Mercado Pago.',
+    },
+    highlights: [
+      {
+        value: '0 ms',
+        label: { pt: 'Local-First FSRS-6 (PWA)', en: 'Local-First FSRS-6 (PWA)' },
+      },
+      {
+        value: '33',
+        label: { pt: 'Módulos Spring Modulith', en: 'Spring Modulith Modules' },
+      },
+      {
+        value: { pt: '8.150+', en: '8,150+' },
+        label: { pt: 'Testes Automatizados', en: 'Automated Tests' },
+      },
+      {
+        value: '6',
+        label: { pt: 'Idiomas (i18n)', en: 'Languages (i18n)' },
+      },
+    ],
+    architectureDetails: {
+      backend: [
+        'Java 21 LTS, Spring Boot 4.1 & Spring Modulith 1.3 (5 contextos DDD, 33 módulos)',
+        'Spring Security (JWT rotativo, Google OAuth2, TOTP/Email 2FA, RBAC Free/Pro/APEX)',
+        'Spring Data JPA / Hibernate 7, Flyway (V153), HikariCP & eventos de domínio in-memory',
+        'Google Gemini API (flashcards, quizzes e scans multimodais via SSE) & Mercado Pago Checkout Pro',
+        '2.980+ testes automatizados (ApplicationModulesTest, RFC 9700 JWT, JaCoCo, PITest)',
+      ],
+      frontend: [
+        'React 19, TypeScript 6, Vite 8 (vite-plugin-pwa) & Tailwind CSS 4',
+        'Dexie.js 4 (IndexedDB local-first), ts-fsrs (FSRS-6 client-side) & Delta Sync LWW',
+        'CodeMirror 6 (Live Preview), KaTeX, react-force-graph-2d, Yjs + STOMP (canvas colaborativo)',
+        'Framer Motion, GSAP, Zustand, React Router v7 & Spotify Web Playback SDK',
+        '5.170+ testes Vitest + Playwright E2E + Stryker mutation testing',
+      ],
+      database: 'PostgreSQL 16 multi-schema + pgvector (halfvec 768 / HNSW), Redis (Lettuce) & Cloudflare R2',
+      infra: [
+        'Nginx Edge Gateway unificado (Docker DNS dinâmico, TLS 1.3, rate limiting, CSP rígida)',
+        'Docker & Docker Compose (prod + staging isolados na mesma VPS)',
+        'Certbot (emissão e renovação SSL/TLS automática)',
+        'GitHub Actions CI/CD (dev → main → prod)',
+      ],
+      commandSnippet: 'docker compose --env-file .env.dev up -d',
+      commandComment: '# PWA :8088 · API :8089 · PostgreSQL + pgvector · Redis',
+      productionFlow: [
+        {
+          pt: 'Nginx Edge Gateway termina TLS 1.3 com Certbot e roteia encephalos.app e staging.encephalos.app via DNS interno do Docker.',
+          en: 'Nginx Edge Gateway terminates TLS 1.3 with Certbot and routes encephalos.app and staging.encephalos.app via Docker embedded DNS.',
+        },
+        {
+          pt: 'PWA local-first executa FSRS-6 e notas offline em IndexedDB (0 ms) e sincroniza deltas via /api/v1/sync com resolução LWW.',
+          en: 'Local-first PWA runs FSRS-6 and notes offline in IndexedDB (0 ms) and syncs structured deltas via /api/v1/sync with LWW resolution.',
+        },
+        {
+          pt: 'Monólito Modular Java 21 isola 33 módulos em schemas próprios no PostgreSQL 16 (zero FKs cross-schema), com Redis e uploads diretos ao Cloudflare R2.',
+          en: 'Java 21 Modular Monolith isolates 33 modules into dedicated PostgreSQL 16 schemas (zero cross-schema FKs), backed by Redis and direct Cloudflare R2 uploads.',
+        },
+        {
+          pt: 'GitHub Actions executa testes e dispara deploys automatizados para staging (main) e produção (prod) em VPS Linux dedicada.',
+          en: 'GitHub Actions runs automated test suites and triggers staging (main) and production (prod) deployments to a dedicated Linux VPS.',
+        },
+      ],
+    },
+    image: '/projects/enkephalos/screen1.png',
+    youtubeId: 'DiY2AX_IOYo',
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/DiY2AX_IOYo?si=adM_m1KsgRcd9WmE',
+    tags: [
+      'Java 21',
+      'Spring Boot 4.1',
+      'Spring Modulith',
+      'PostgreSQL + pgvector',
+      'Redis',
+      'React 19',
+      'TypeScript',
+      'Local-First PWA',
+      'Gemini AI',
+      'Cloudflare R2',
+      'Docker',
+      'Nginx',
+    ],
+    deployUrl: 'https://encephalos.app',
+    featured: true,
+    size: 'large',
+  },
   {
     id: 'eden',
     title: 'Eden',
@@ -96,91 +216,6 @@ I'm developing this project to learn concepts such as: Domain-Driven Design, Des
     size: 'medium',
   },
   {
-    id: 'enkephalos',
-    title: 'Enkephalos',
-    subtitle: {
-      pt: 'Espaço pessoal de estudos com resumos escritos à mão, timer Pomodoro integrado e biblioteca de notas técnicas de computação.',
-      en: 'Personal study space with handwritten summaries, integrated Pomodoro timer, and a technical computing notes library.',
-    },
-    description: {
-      pt: 'Meu espaço pessoal de estudos, onde organizo resumos que escrevi à mão sobre temas de computação, filosofia, matemática e mais. Conta com Pomodoro 100% personalizável, sons ambientes e biblioteca navegável com suporte a KaTeX.',
-      en: 'My personal study space, where I organize summaries I handwrote on topics like computer science, philosophy, mathematics, and more. Features a 100% customizable Pomodoro timer, ambient sounds, and a navigable library with KaTeX support.',
-    },
-    fullDescription: {
-      pt: `Enkephalos é o meu espaço pessoal de estudos e organização do conhecimento. Os conteúdos da biblioteca são resumos que escrevi à mão ao longo dos meus estudos sobre computação, filosofia, física, matemática e outros temas, digitalizados e organizados em formato Markdown sincronizado com o Obsidian.
-
-O Timer Pomodoro vem com modo rígido (sem pausas artificiais, reinício ao interromper), sons ambientes de chuva contínua e efeitos sonoros de transição para manter o foco real durante as sessões de estudo.
-
-O Localizador Inteligente (Ctrl+K / Ctrl+F) faz busca estilo VS Code com destaque natural, compatibilidade com/sem acentos e navegação palavra por palavra. A Paleta de Cores Dinâmica oferece 6 temas de destaque e alternância entre temas claro e escuro.`,
-      en: `Enkephalos is my personal study space and knowledge organization tool. The library content consists of summaries I handwrote throughout my studies on computer science, philosophy, physics, mathematics, and other topics, digitized and organized in Markdown format synced with Obsidian.
-
-The Pomodoro Timer includes strict mode (no artificial pauses, restarts when interrupted), continuous ambient rain sounds, and transition sound effects to maintain real focus during study sessions.
-
-The Smart Locator (Ctrl+K / Ctrl+F) offers VS Code-style search with natural highlighting, accent-insensitive matching, and word-by-word navigation. The Dynamic Color Palette provides 6 highlight themes and light/dark theme toggling.`,
-    },
-    motto: {
-      pt: '6 paletas dinâmicas (Verde Água, Azul, Âmbar, Esmeralda, Violeta, Rosa Coral) · Temas Claro e Escuro · Busca sem acentos.',
-      en: '6 dynamic palettes (Teal, Blue, Amber, Emerald, Violet, Coral Pink) · Light and Dark themes · Accent-insensitive search.',
-    },
-    concepts: {
-      pt: 'KaTeX (fórmulas matemáticas), Pomodoro com modo rígido, busca accent-insensitive, sincronização com Obsidian Markdown, Docker multi-stage, GitHub Actions CI/CD.',
-      en: 'KaTeX (math formulas), Pomodoro strict mode, accent-insensitive search, Obsidian Markdown sync, multi-stage Docker, GitHub Actions CI/CD.',
-    },
-    architectureDetails: {
-      backend: [
-        'Java 21 & Spring Boot',
-        'Maven (Gerenciamento de dependências)',
-        'Spring Web (API REST)',
-      ],
-      frontend: [
-        'React 19 + TypeScript',
-        'Vite (Build tool)',
-        'Tailwind CSS v4',
-        'KaTeX (Renderização de fórmulas matemáticas)',
-        'Lucide Icons',
-      ],
-      infra: [
-        'Docker & Docker Compose (Multi-container)',
-        'Nginx (Servidor HTTP, Gzip, cache de assets, suporte SPA)',
-        'Certbot (SSL/TLS automático)',
-        'GitHub Actions (CI/CD: push → SSH → deploy na VPS)',
-      ],
-      commandSnippet: 'docker compose up -d --build',
-      commandComment: '# Frontend :8088 · Backend :8089',
-      productionFlow: [
-        {
-          pt: 'Frontend compilado com Vite e servido por Nginx Alpine com Gzip e cache agressivo na porta 8088.',
-          en: 'Frontend compiled with Vite and served by Nginx Alpine with Gzip and aggressive caching on port 8088.',
-        },
-        {
-          pt: 'Backend Spring Boot executado em container separado na porta 8089, acessível internamente via rede Docker.',
-          en: 'Spring Boot backend runs in a separate container on port 8089, accessible internally via Docker network.',
-        },
-        {
-          pt: 'Nginx host da VPS roteia HTTPS (443) com SSL via Certbot para os containers em enkephalos.mubadev.com.br.',
-          en: 'VPS host Nginx routes HTTPS (443) with Certbot SSL to the containers at enkephalos.mubadev.com.br.',
-        },
-        {
-          pt: 'GitHub Actions dispara no push para main: build → Docker → deploy SSH automático na VPS.',
-          en: 'GitHub Actions triggers on push to main: build → Docker → automatic SSH deploy to VPS.',
-        },
-      ],
-    },
-    image: '/projects/enkephalos/screen1.png',
-    screenshots: [
-      '/projects/enkephalos/screen1.png',
-      '/projects/enkephalos/screen2.png',
-      '/projects/enkephalos/screen3.png',
-      '/projects/enkephalos/screen4.png',
-      '/projects/enkephalos/screen5.png',
-      '/projects/enkephalos/screen6.png',
-    ],
-    tags: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'KaTeX', 'Java 21', 'Spring Boot', 'Docker', 'Nginx', 'GitHub Actions'],
-    deployUrl: 'https://enkephalos.mubadev.com.br',
-    featured: false,
-    size: 'medium',
-  },
-  {
     id: 'amordebicho',
     title: 'Amor de Bicho',
     subtitle: {
@@ -251,8 +286,8 @@ The experience features a Colossal Hero with 60 FPS Canvas video, immersive Pinn
     tags: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'GSAP', 'Lenis', 'Framer Motion', 'Vite', 'Docker', 'Nginx', 'GitHub Actions'],
     githubUrl: 'https://github.com/murilofsouzaa/amordebicho',
     deployUrl: 'https://amordebicho.mubadev.com.br/',
-    featured: true,
-    size: 'large',
+    featured: false,
+    size: 'medium',
   },
   {
     id: 'strucx',

@@ -63,10 +63,190 @@ export const ProjectsList: React.FC = () => {
       </motion.div>
 
       {/* Projects Editorial Stream */}
-      <div className="space-y-20 sm:space-y-28">
-        {PROJECTS_DATA.map((project) => {
+      <div className="space-y-16 sm:space-y-24">
+        {PROJECTS_DATA.map((project, index) => {
           const descriptionText = resolveText(project.description || project.subtitle);
           const hasScreenshots = project.screenshots && project.screenshots.length > 0;
+          const isFeatured = Boolean(project.featured);
+          const prevWasFeatured = index > 0 && Boolean(PROJECTS_DATA[index - 1].featured);
+
+          if (isFeatured) {
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                className="relative rounded-2xl bg-[#0A0A0A] text-[#F5F2EB] p-6 sm:p-9 md:p-10 border border-black shadow-2xl overflow-hidden"
+              >
+                {/* Featured Top Meta Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-white/10">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex items-center px-2.5 py-1 rounded bg-[#F5F2EB] text-[#000000] font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+                      {language === 'pt' ? 'Destaque' : 'Featured'}
+                    </span>
+                    <span className="font-mono text-xs text-white/55 tracking-wide">
+                      {language === 'pt'
+                        ? 'Projeto Principal · SaaS em Produção'
+                        : 'Flagship Project · Live SaaS'}
+                    </span>
+                  </div>
+                  {project.deployUrl && (
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-white/60">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      {project.deployUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                  {/* Left Column: Project Details */}
+                  <div className="md:col-span-7 space-y-4">
+                    <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-base sm:text-[17px] text-white/75 leading-relaxed font-normal">
+                      {descriptionText}
+                    </p>
+                  </div>
+
+                  {/* Right Column: Embedded Video or Preview Box */}
+                  <div className="md:col-span-5">
+                    {project.youtubeEmbedUrl ? (
+                      <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black shadow-lg border border-white/15">
+                        <iframe
+                          src={project.youtubeEmbedUrl}
+                          title={`${project.title} — YouTube video player`}
+                          className="w-full h-full border-0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        onClick={() => handleOpen(project)}
+                        className="group relative aspect-video w-full rounded-xl overflow-hidden cursor-pointer bg-black shadow-lg border border-white/15"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                        />
+                        <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors" />
+
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <motion.div
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="w-12 h-12 rounded-full bg-white/95 text-black flex items-center justify-center shadow-lg transition-transform group-hover:bg-white group-hover:scale-105"
+                          >
+                            {hasScreenshots
+                              ? <Images className="w-5 h-5" />
+                              : <Play className="w-5 h-5 fill-current ml-0.5" />
+                            }
+                          </motion.div>
+                        </div>
+
+                        <div className="absolute bottom-2.5 left-3 text-[11px] font-mono text-white/95 drop-shadow">
+                          {hasScreenshots
+                            ? (language === 'pt' ? 'Ver fotos' : 'View photos')
+                            : (language === 'pt' ? 'Assistir vídeo' : 'Watch video')}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Full-width Engineering Highlights */}
+                {project.highlights && project.highlights.length > 0 && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 pt-6 border-t border-white/10">
+                    {project.highlights.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-lg border border-white/15 bg-white/[0.03] px-3.5 py-3"
+                      >
+                        <div className="font-mono text-lg sm:text-xl font-bold text-white leading-tight">
+                          {resolveText(item.value)}
+                        </div>
+                        <div className="text-xs text-white/60 leading-snug mt-1">
+                          {resolveText(item.label)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Architecture Tags & Action Links */}
+                <div className="mt-6 space-y-5">
+                  <div className="flex flex-wrap gap-2 font-mono text-xs text-white/70">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="border border-white/15 bg-white/[0.04] px-2.5 py-1 rounded-md"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm font-semibold">
+                    {project.deployUrl && (
+                      <a
+                        href={project.deployUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F5F2EB] text-[#000000] hover:bg-white transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>{language === 'pt' ? 'Acessar aplicação' : 'Visit live app'}</span>
+                      </a>
+                    )}
+
+                    {hasScreenshots ? (
+                      <button
+                        type="button"
+                        onClick={() => handleOpen(project)}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/20 text-white hover:bg-white/10 transition-colors"
+                      >
+                        <Images className="w-3.5 h-3.5" />
+                        <span>
+                          {language === 'pt'
+                            ? `Ver galeria (${project.screenshots!.length})`
+                            : `View gallery (${project.screenshots!.length})`}
+                        </span>
+                      </button>
+                    ) : project.youtubeId && (
+                      <button
+                        type="button"
+                        onClick={() => handleOpen(project)}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/20 text-white hover:bg-white/10 transition-colors"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        <span>
+                          {language === 'pt' ? 'Assistir vídeo' : 'Watch video'}
+                        </span>
+                      </button>
+                    )}
+
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-white/80 hover:text-white transition-colors"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          }
 
           return (
             <motion.article
@@ -75,7 +255,11 @@ export const ProjectsList: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="pt-8 sm:pt-12 border-t border-border/80 first:border-t-0 first:pt-0"
+              className={
+                index === 0 || prevWasFeatured
+                  ? 'pt-2'
+                  : 'pt-8 sm:pt-12 border-t border-border/80'
+              }
             >
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
 
@@ -305,7 +489,8 @@ export const ProjectsList: React.FC = () => {
                         className={`w-full h-full border-0 relative z-20 transition-opacity duration-300 ${
                           isVideoLoading ? 'opacity-0' : 'opacity-100'
                         }`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen
                         onLoad={() => setIsVideoLoading(false)}
                       />

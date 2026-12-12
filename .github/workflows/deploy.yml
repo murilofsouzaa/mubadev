@@ -18,15 +18,21 @@ jobs:
           host: ${{ secrets.VPS_IP }}
           username: root
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script_stop: true
           script: |
-
             cd ~/projects/mubadev
-            
             git pull origin main
-            
-            docker build -t mubadev-portfolio:1.0 .
-            
-            docker stop mubadev-portfolio || true
-            docker rm mubadev-portfolio || true
-            
-            docker run -d -p 8082:80 --name mubadev-portfolio mubadev-portfolio:1.0
+
+            docker network create encephalos-gateway-net >/dev/null 2>&1 || true
+
+            docker build -t portfolio-mubadev:latest .
+
+            docker stop portfolio-mubadev || true
+            docker rm portfolio-mubadev || true
+
+            docker run -d \
+              --name portfolio-mubadev \
+              --restart unless-stopped \
+              --network encephalos-gateway-net \
+              -p 127.0.0.1:9090:80 \
+              portfolio-mubadev:latest
