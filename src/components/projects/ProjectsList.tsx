@@ -85,7 +85,7 @@ export const ProjectsList: React.FC = () => {
               >
                 {/* Editorial Eyebrow + Heading + Plain Copy */}
                 <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-text-dim">
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-text-dim">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-600" />
                       <span className="text-text font-semibold">
@@ -97,7 +97,7 @@ export const ProjectsList: React.FC = () => {
                         href={project.deployUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-text-dim hover:text-text transition-colors normal-case tracking-normal text-xs"
+                        className="inline-flex items-center gap-1.5 text-text-dim hover:text-text transition-colors normal-case tracking-normal text-xs font-sans font-medium"
                       >
                         <span>{domainLabel}</span>
                         <ExternalLink className="w-3 h-3" />
@@ -110,7 +110,7 @@ export const ProjectsList: React.FC = () => {
                       {project.title}
                       <span className="text-red-600">.</span>
                     </h3>
-                    <span className="font-serif-italic text-base sm:text-lg text-text-dim">
+                    <span className="text-sm sm:text-base font-sans font-normal text-text-dim">
                       {language === 'pt'
                         ? 'Repetição espaçada, notas e foco'
                         : 'Spaced repetition, notes, and deep focus'}
@@ -147,24 +147,8 @@ export const ProjectsList: React.FC = () => {
                   </div>
                 )}
 
-                {/* Unboxed Editorial Spec Ledger */}
-                {project.highlights && project.highlights.length > 0 && (
-                  <dl className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 py-6 border-y border-border/80">
-                    {project.highlights.map((item, idx) => (
-                      <div key={idx} className="space-y-1">
-                        <dt className="text-xs text-text-faint font-normal">
-                          {resolveText(item.label)}
-                        </dt>
-                        <dd className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-text">
-                          {resolveText(item.value)}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-
                 {/* Stack Tags & Native Portfolio Actions */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pt-1">
                   <div className="flex flex-wrap gap-2 font-mono text-xs text-text-faint max-w-xl">
                     {project.tags.map((tag) => (
                       <span

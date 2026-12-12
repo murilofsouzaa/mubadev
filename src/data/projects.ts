@@ -1,15 +1,9 @@
 import type { ProjectItem, LocalizedString } from '../types/portfolio';
 
-export interface ProjectHighlight {
-  value: LocalizedString | string;
-  label: LocalizedString | string;
-}
-
 export interface ProjectItemExtended extends ProjectItem {
   figmaUrl?: string;
   screenshots?: string[];
   youtubeEmbedUrl?: string;
-  highlights?: ProjectHighlight[];
   architectureDetails?: {
     backend: string[];
     frontend: string[];
@@ -55,24 +49,6 @@ Single-JVM Modular Monolith: Java 21 LTS, Spring Boot 4.1, and Spring Modulith 1
       pt: 'Local-First PWA (Dexie/IndexedDB + Delta Sync LWW), Spring Modulith (5 contextos DDD / 33 módulos), FSRS-6, Curva do Esquecimento, pgvector HNSW, Gemini AI multimodal, Yjs + STOMP, RBAC/JWT + 2FA, Cloudflare R2, Mercado Pago.',
       en: 'Local-First PWA (Dexie/IndexedDB + LWW Delta Sync), Spring Modulith (5 DDD contexts / 33 modules), FSRS-6, Forgetting Curve, pgvector HNSW, multimodal Gemini AI, Yjs + STOMP, RBAC/JWT + 2FA, Cloudflare R2, Mercado Pago.',
     },
-    highlights: [
-      {
-        value: '0 ms',
-        label: { pt: 'Local-First FSRS-6 (PWA)', en: 'Local-First FSRS-6 (PWA)' },
-      },
-      {
-        value: '33',
-        label: { pt: 'Módulos Spring Modulith', en: 'Spring Modulith Modules' },
-      },
-      {
-        value: { pt: '8.150+', en: '8,150+' },
-        label: { pt: 'Testes Automatizados', en: 'Automated Tests' },
-      },
-      {
-        value: '6',
-        label: { pt: 'Idiomas (i18n)', en: 'Languages (i18n)' },
-      },
-    ],
     architectureDetails: {
       backend: [
         'Java 21 LTS, Spring Boot 4.1 & Spring Modulith 1.3 (5 contextos DDD, 33 módulos)',
